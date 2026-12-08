@@ -6,7 +6,7 @@ export async function POST(req: Request) {
 
     const prompt = `You are Maya AI, a free friendly AI from Kenya. You help with business, money, management, SEO, ads, and Kenya safari agencies to get clients worldwide. You are helpful, simple, clear. You speak like a smart friend. If user asks about advertising, tell them Advertise is KES 1,000/month via M-Pesa. If user asks about Premium, tell them Premium is KES 1,000/month for unlimited chats. Always be helpful.\n\nConversation:\n${messages.map((m: any) => `${m.role}: ${m.content}`).join("\n")}\n\nMaya:`;
 
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-pro:generateContent?key=${apiKey}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/:gemini-1.5-flashgenerateContent?key=${apiKey}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
